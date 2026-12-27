@@ -27,7 +27,7 @@ class Net(context: Context) {
     private val prefs = context.getSharedPreferences("cinema", Context.MODE_PRIVATE)
     private val http = OkHttpClient()
     private val main = Handler(Looper.getMainLooper())
-    private val base = BuildConfig.SERVER_URL.trimEnd('/')
+    private val base = (BuildConfig.SERVER_URL.ifBlank { "https://family-cinema-t8fy.onrender.com" }).trimEnd('/')
     private var socket: Socket? = null
 
     var token by mutableStateOf(prefs.getString("token", null))
@@ -87,7 +87,10 @@ class Net(context: Context) {
                 }
             } catch (e: Exception) {
                 main.post {
-                    error = if (e is IllegalStateException) e.message else "Server se rabta nahi ho saka"
+                    error = when {
+                        e is IllegalStateException && !e.message.isNullOrBlank() -> e.message
+                        else -> "Sirf server pe registered naam aur password se login hota hai"
+                    }
                     busy = false
                 }
             }

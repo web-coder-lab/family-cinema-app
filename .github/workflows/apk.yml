@@ -12,5 +12,9 @@ jobs:
       - run: gradle :app:assembleDebug
         env:
           SERVER_URL: ${{ vars.SERVER_URL }}
+      - name: Rename APK
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Cenima.apk
       - uses: actions/upload-artifact@v4
-        with: { name: family-cinema-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with:
+          name: Cenima
+          path: app/build/outputs/apk/debug/Cenima.apk

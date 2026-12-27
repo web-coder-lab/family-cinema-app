@@ -276,8 +276,8 @@ fun Login(net: Net) {
                     if (dp == null) Glyph("camera", Modifier.size(22.dp), Ink) else Avatar(name, dp, 54)
                 }
                 Column {
-                    Label("Khush aamdeed", size = 17, bold = true)
-                    Label("Photo lagao (marzi hai)", color = Muted)
+                    Label("Sirf registered family login", size = 17, bold = true)
+                    Label("Naam aur password server se hona chahiye", color = Muted)
                 }
             }
             Field(name, "Aapka naam") { name = it }
