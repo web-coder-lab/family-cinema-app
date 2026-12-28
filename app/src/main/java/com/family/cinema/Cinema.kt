@@ -31,6 +31,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
@@ -125,6 +126,9 @@ fun Cinema(net: Net) {
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onTracksChanged(value: Tracks) { tracks = value }
+            override fun onPlayerError(error: PlaybackException) {
+                net.toast = "Movie nahi chali. Seedha video link do."
+            }
         }
         player.addListener(listener)
         onDispose { player.release() }
@@ -209,7 +213,12 @@ fun Cinema(net: Net) {
         Chip("Movie", on = !sliderForVoices, icon = if (muted) "volume-muted" else "volume") { muted = !muted; sliderForVoices = false }
         Slider(
             if (sliderForVoices) voicesVolume else volume,
-            { if (sliderForVoices) voicesVolume = it else volume = it },
+            {
+                if (sliderForVoices) {
+                    voicesVolume = it
+                    voice?.apply(if (voicesOn) it else 0f)
+                } else volume = it
+            },
             Modifier.weight(1f).height(38.dp),
             colors = SliderDefaults.colors(
                 thumbColor = Amber, activeTrackColor = Amber, inactiveTrackColor = Color(0xFF343747),
@@ -241,7 +250,12 @@ fun Cinema(net: Net) {
         Chip("", on = !sliderForVoices, icon = if (muted) "volume-muted" else "volume") { muted = !muted; sliderForVoices = false }
         Slider(
             if (sliderForVoices) voicesVolume else volume,
-            { if (sliderForVoices) voicesVolume = it else volume = it },
+            {
+                if (sliderForVoices) {
+                    voicesVolume = it
+                    voice?.apply(if (voicesOn) it else 0f)
+                } else volume = it
+            },
             Modifier.weight(1f).height(38.dp),
             colors = SliderDefaults.colors(thumbColor = Amber, activeTrackColor = Amber, inactiveTrackColor = Color(0xFF343747))
         )
